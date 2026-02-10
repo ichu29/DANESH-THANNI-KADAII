@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Liqour Danesh Store</title>
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI', sans-serif;
+  background:#111;
+  color:#fff;
+}
+header{
+  background:#000;
+  text-align:center;
+  padding:20px;
+  font-size:30px;
+  letter-spacing:2px;
+  color:#FFD700;
+}
+
+/* Container */
+.container{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+  padding:20px;
+}
+
+/* Product Card */
+.card{
+  background:#1b1b1b;
+  border-radius:10px;
+  padding:15px;
+  text-align:center;
+  box-shadow:0 0 15px rgba(255,215,0,0.2);
+}
+.card img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+  border-radius:8px;
+}
+.card h3{margin:10px 0 5px 0;}
+.card p{font-size:14px;margin:5px 0;}
+.card button{
+  background:#FFD700;
+  border:none;
+  padding:8px 12px;
+  margin-top:10px;
+  border-radius:5px;
+  cursor:pointer;
+  font-weight:bold;
+  color:#000;
+}
+.card button:hover{background:#FFC300;}
+</style>
+</head>
+<body>
+
+<header>🍾 Liqour Danesh Store</header>
+
+<div class="container" id="productContainer">
+  <!-- Products will appear here -->
+</div>
+
+<script>
+// ==== Product List ====
+const products = [
+  {
+    name:'Whiskey',
+    price:'150',
+    img:'1.jpeg',
+    desc:'Premium whiskey aged 12 years'
+  },
+  {
+    name:'Red Wine Classic',
+    price:'120',
+    img:'2.webp',
+    desc:'Elegant red wine from France'
+  },
+  {
+    name:'Vodka Silver',
+    price:'100',
+    img:'3.jpg',
+    desc:'Smooth vodka perfect for cocktails'
+  },
+  {
+    name:'Rum Gold',
+    price:'130',
+    img:'4.webp',
+    desc:'Rich gold rum from Caribbean'
+  },
+  {
+    name:'Gin Royale',
+    price:'110',
+    img:'5.jpg',
+    desc:'Classic gin with herbal notes'
+  }
+];
+
+// ==== Load Products ====
+const container = document.getElementById('productContainer');
+products.forEach((p)=>{
+  const card = document.createElement('div');
+  card.className='card';
+  card.innerHTML=`
+    <img src="${p.img}" alt="${p.name}">
+    <h3>${p.name}</h3>
+    <p>RM${p.price}</p>
+    <p>${p.desc}</p>
+    <button onclick="orderWhatsApp('${p.name}', '${p.price}')">Order via WhatsApp</button>
+  `;
+  container.appendChild(card);
+});
+
+// ==== WhatsApp Order ====
+function orderWhatsApp(name, price){
+  const phone = '60107094683'; // your WhatsApp number
+  const text = `Hi! I want to order *${name}* priced at RM${price}.`;
+  const url = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+  window.open(url,'_blank');
+}
+</script>
+
+</body>
+</html>
